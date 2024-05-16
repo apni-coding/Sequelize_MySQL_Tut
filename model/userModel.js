@@ -1,26 +1,19 @@
 const {sequelize} = require('../config/dbConnect');
-const { DataTypes, Model } = require('sequelize');
+const {  DataTypes } = require('sequelize');
 
 
-class User extends Model {}
-
-User.init({
+const UserModel = sequelize.define('user', {
   // Model attributes are defined here
-  firstName: {
-    type: DataTypes.STRING,
-    allowNull: false
+  name: DataTypes.TEXT,
+  favoriteColor: {
+    type: DataTypes.TEXT,
+    defaultValue: 'green',
   },
-  lastName: {
-    type: DataTypes.STRING
-    // allowNull defaults to true
-  }
+  age: DataTypes.INTEGER,
+  cash: DataTypes.INTEGER,
 }, {
   // Other model options go here
-  sequelize, // We need to pass the connection instance
-  modelName: 'User',// We need to choose the model name
-  tableName:"users"
+  freezeTableName: true
 });
 
-// the defined model is the class itself
-console.log(User === sequelize.models.User); // true
-module.exports={User}
+module.exports = {UserModel}

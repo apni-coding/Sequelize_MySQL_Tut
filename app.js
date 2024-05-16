@@ -1,23 +1,28 @@
 const express = require('express');
 const { router } = require('./routes/router');
 const { dbConnection, sequelize } = require('./config/dbConnect');
-// const { User } = require('./model/userModel');
-// const { UserDetails } = require('./model/userDetails');
-
 
 const app = express();
 
+// Use the defined router for handling routes
 app.use('/', router);
 
-// User.sync();
-// User.sync({ force: true })
-// User.sync({ alter: true });
-// UserDetails.sync({force: true});
+// Synchronize models with the database
+(async () => {
+    try {
+        await sequelize.sync({ force: false });
+        console.log('Database synchronized successfully.');
+    } catch (error) {
+        console.error('Error synchronizing database:', error);
+    }
+})();
 
- sequelize.sync({ force: true });
-
-app.listen(3000, async() => {
-    console.log(`server is listen at port : 3000`);
-   await dbConnection();
+// Start the server after establishing the database connection
+app.listen(3000, async () => {
+    try {
+        await dbConnection();
+        console.log('Server is listening at port: 3000');
+    } catch (error) {
+        console.error('Error starting server:', error);
+    }
 });
-
