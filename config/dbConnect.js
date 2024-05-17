@@ -3,7 +3,8 @@ const { Sequelize } = require('sequelize');
 const sequelize = new Sequelize('world', 'root', 'Admin@123', {
     host: 'localhost',
     port: 3306,
-    dialect: 'mysql'
+    dialect: 'mysql',
+    logging:false
 });
 const dbConnection = async () => {
     try {

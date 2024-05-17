@@ -4,13 +4,15 @@ const {  DataTypes } = require('sequelize');
 
 const UserModel = sequelize.define('user', {
   // Model attributes are defined here
-  name: DataTypes.TEXT,
-  favoriteColor: {
-    type: DataTypes.TEXT,
-    defaultValue: 'green',
-  },
+  firstName: DataTypes.STRING,
+  lastName: DataTypes.STRING,
+  email: DataTypes.STRING,
+  password: DataTypes.STRING,
   age: DataTypes.INTEGER,
-  cash: DataTypes.INTEGER,
+  isActive:{
+    type: DataTypes.BOOLEAN,
+    defaultValue: true
+  }
 }, {
   // Other model options go here
   freezeTableName: true
