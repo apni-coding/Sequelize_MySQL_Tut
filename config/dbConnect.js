@@ -1,18 +1,21 @@
-const { Sequelize } = require('sequelize');
+const {Sequelize} = require('sequelize');
 
-const sequelize = new Sequelize('world', 'root', 'Admin@123', {
-    host: 'localhost',
+const sequelize = new Sequelize('world', 'root', 'Admin@123',{
+    host:'localhost',
     port: 3306,
-    dialect: 'mysql',
-    logging:false
+    dialect:'mysql'
 });
-const dbConnection = async () => {
+
+const dbConnection = async()=>{
     try {
         await sequelize.authenticate();
-        console.log('Db connection has been established successfully.');
+        console.log('Db connected')
     } catch (error) {
-        console.error('Unable to connect to the database:', error);
+        console.log(`Unable to connect db`, error)
     }
 };
 
-module.exports = {dbConnection, sequelize}
+module.exports = {
+    dbConnection,
+    sequelize
+}
