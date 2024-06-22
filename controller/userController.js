@@ -3,16 +3,13 @@ const { userSchema } = require('../middleware/userValidate');
 const { UserModel } = require('../model/userModel');
 const { sequelize } = require('../config/dbConnect');
 const { QueryTypes } = require('sequelize');
+const { ProfileModel } = require('../model/profileModel');
 
 const createUser = async (req, res) => {
     try {
-        // Validate req.body against the userSchema
-        // const { error } = userSchema.validate(req.body);
-        // if (error) return res.status(400).json({ message: error.details[0].message });
-
-        // Create user in the database
-        const user = await UserModel.create(req.body);
-        return res.status(201).json(user);  
+        const user = await UserModel.create({username: 'vivek'});
+        const profile  = await ProfileModel.create({bio: 'Hello, vivek', userId: user.id})
+        return res.status(201).json({user, profile});  
     } catch (error) {
         console.error(error);  
         return res.status(500).json({ error: error.message });  
@@ -21,20 +18,12 @@ const createUser = async (req, res) => {
 
 const getUsers = async (req, res)=>{
     try {
-        // const users = await UserModel.findAll();
-        // const [results, metadata] = await sequelize.query('SELECT * FROM user');
-  
-        // const users = await sequelize.query('SELECT * FROM user', {
-        //     type: QueryTypes.SELECT,
-        //     // plain: true,
-        //     model: UserModel,
-        //     mapToModel: true, // pass true here if you have any mapped fields
-        // });
-        const records = await sequelize.query('SELECT * FROM user WHERE id = ? and firstName = ?', {
-                replacements: ['4', 'vivek'],
-                type: QueryTypes.SELECT,
-        });
-        return res.status(200).json({records})
+        const userWithProfile = await UserModel.findAll({
+            include : {
+                model: ProfileModel, as: 'profile info'
+            }
+        })
+        return res.status(200).json(userWithProfile)
     } catch (error) {
         console.error(error);  
         return res.status(500).json({ error: error.message });
