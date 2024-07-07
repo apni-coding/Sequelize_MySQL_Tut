@@ -4,12 +4,24 @@ const { UserModel } = require('../model/userModel');
 const { sequelize } = require('../config/dbConnect');
 const { QueryTypes } = require('sequelize');
 const { ProfileModel } = require('../model/profileModel');
+const { PostModel } = require('../model/postModel');
 
 const createUser = async (req, res) => {
     try {
         const user = await UserModel.create({username: 'vivek'});
-        const profile  = await ProfileModel.create({bio: 'Hello, vivek', userId: user.id})
-        return res.status(201).json({user, profile});  
+        // const profile  = await ProfileModel.create({bio: 'Hello, vivek', userId: user.id})
+
+        //create posts for user
+        const post1 = await PostModel.create({
+            content: 'This is my first post',
+            userId: user.id
+        })
+
+        const post2 = await PostModel.create({
+            content: 'This is my second post',
+            userId: user.id
+        })
+        return res.status(201).json({user, post1, post2});  
     } catch (error) {
         console.error(error);  
         return res.status(500).json({ error: error.message });  
@@ -18,12 +30,12 @@ const createUser = async (req, res) => {
 
 const getUsers = async (req, res)=>{
     try {
-        const userWithProfile = await UserModel.findAll({
+        const userWithPosts = await UserModel.findAll({
             include : {
-                model: ProfileModel, as: 'profile info'
+                model: PostModel, as: 'posts'
             }
         })
-        return res.status(200).json(userWithProfile)
+        return res.status(200).json(userWithPosts)
     } catch (error) {
         console.error(error);  
         return res.status(500).json({ error: error.message });
