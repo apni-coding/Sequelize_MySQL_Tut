@@ -13,7 +13,8 @@ const UserModel = sequelize.define('user', {
     }
 }, {
     freezeTableName: true,
-    timestamps: true
+    timestamps: true,
+    paranoid: true
 });
 
 module.exports = { UserModel };
