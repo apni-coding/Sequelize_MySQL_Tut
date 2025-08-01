@@ -10,7 +10,7 @@ app.use(express.json());
 
 app.use('/', router)
 
-sequelize.sync({force: false})
+sequelize.sync({force: true})
 // UserModel.sync({force: false})
 
 app.listen(3000, async()=>{

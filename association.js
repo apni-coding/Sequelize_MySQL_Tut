@@ -1,6 +1,8 @@
 const { PostModel } = require("./model/postModel");
 const { ProfileModel } = require("./model/profileModel");
 const { UserModel } = require("./model/userModel");
+const {CourseModel} = require("./model/CourseModel")
+const {StudentModel} = require("./model/StudentModel")
 
 //One to one mapping
 UserModel.hasOne(ProfileModel, {
@@ -23,3 +25,7 @@ PostModel.belongsTo(UserModel,{
     foreignKey: 'userId',
     as: 'user'
 })
+
+//Many to Many
+StudentModel.belongsToMany(CourseModel, {through:"StudentCourses"});
+CourseModel.belongsToMany(StudentModel, {through:"StudentCourses"});

@@ -5,23 +5,27 @@ const { sequelize } = require('../config/dbConnect');
 const { QueryTypes } = require('sequelize');
 const { ProfileModel } = require('../model/profileModel');
 const { PostModel } = require('../model/postModel');
+const { StudentModel } = require('../model/StudentModel');
+const { CourseModel } = require('../model/CourseModel');
 
 const createUser = async (req, res) => {
     try {
-        const user = await UserModel.create({username: 'vivek'});
-        // const profile  = await ProfileModel.create({bio: 'Hello, vivek', userId: user.id})
+        const vivek = await StudentModel.create({name:"vivek"})
+        const rajesh = await StudentModel.create({name:"rajesh"})
 
-        //create posts for user
-        const post1 = await PostModel.create({
-            content: 'This is my first post',
-            userId: user.id
-        })
+        const math = await CourseModel.create({title:"math"})
+        const phy = await CourseModel.create({title:"phy"})
 
-        const post2 = await PostModel.create({
-            content: 'This is my second post',
-            userId: user.id
-        })
-        return res.status(201).json({user, post1, post2});  
+        //Add relationships
+        await vivek.addCourse(math)
+        await vivek.addCourse(phy)
+        await rajesh.addCourse(phy)
+        // getCourses
+        // setCourses
+        // addCourse
+        // addCourse([])
+
+        return res.status(201).json({math});  
     } catch (error) {
         console.error(error);  
         return res.status(500).json({ error: error.message });  
@@ -30,10 +34,8 @@ const createUser = async (req, res) => {
 
 const getUsers = async (req, res)=>{
     try {
-        const userWithPosts = await UserModel.findAll({
-            include : {
-                model: PostModel, as: 'posts'
-            }
+        const userWithPosts = await CourseModel.findAll({
+            include : StudentModel
         })
         return res.status(200).json(userWithPosts)
     } catch (error) {
